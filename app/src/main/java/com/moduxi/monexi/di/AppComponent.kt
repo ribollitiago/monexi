@@ -5,6 +5,12 @@ import com.moduxi.monexi.data.local.MonexiDatabase
 import com.moduxi.monexi.data.repository.local.OnboardingPrefs
 import com.moduxi.monexi.data.repository.local.PrivacyManager
 import com.moduxi.monexi.data.repository.local.ThemeManager
+import com.moduxi.monexi.data.repository.room.RoomAccountRepository
+import com.moduxi.monexi.data.repository.room.RoomCategoryRepository
+import com.moduxi.monexi.data.repository.room.RoomCreditCardRepository
+import com.moduxi.monexi.data.repository.room.RoomPaymentMethodRepository
+import com.moduxi.monexi.data.repository.room.RoomRecurringTransactionRepository
+import com.moduxi.monexi.data.repository.room.RoomTransactionRepository
 import com.moduxi.monexi.data.sync.RemoteStore
 import com.moduxi.monexi.data.sync.SyncOutbox
 import com.moduxi.monexi.domain.repository.AuthRepository
@@ -28,4 +34,10 @@ interface AppComponent {
     val authRepository: AuthRepository
     val syncOutbox: SyncOutbox
     val remoteStore: RemoteStore
+    val roomCategoryRepository: RoomCategoryRepository
+    val roomPaymentMethodRepository: RoomPaymentMethodRepository
+    val roomAccountRepository: RoomAccountRepository
+    val roomCreditCardRepository: RoomCreditCardRepository
+    val roomTransactionRepository: RoomTransactionRepository
+    val roomRecurringTransactionRepository: RoomRecurringTransactionRepository
 }

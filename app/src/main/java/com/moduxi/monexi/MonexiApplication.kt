@@ -40,57 +40,12 @@ class MonexiApplication : Application() {
     val remoteStore get() = appComponent.remoteStore
 
     // Implementações concretas: o SyncManager precisa delas para o envio completo
-    private val roomCategoryRepository by lazy {
-        RoomCategoryRepository(
-            categoryDao = database.categoryDao(),
-            authRepository = authRepository,
-            remoteStore = remoteStore
-        )
-    }
-
-    private val roomPaymentMethodRepository by lazy {
-        RoomPaymentMethodRepository(
-            paymentMethodDao = database.paymentMethodDao(),
-            authRepository = authRepository,
-            remoteStore = remoteStore
-        )
-    }
-
-    private val roomAccountRepository by lazy {
-        RoomAccountRepository(
-            accountDao = database.accountDao(),
-            authRepository = authRepository,
-            remoteStore = remoteStore
-        )
-    }
-
-    private val roomCreditCardRepository by lazy {
-        RoomCreditCardRepository(
-            creditCardDao = database.creditCardDao(),
-            transactionDao = database.transactionDao(),
-            authRepository = authRepository,
-            remoteStore = remoteStore
-        )
-    }
-
-    private val roomTransactionRepository by lazy {
-        RoomTransactionRepository(
-            transactionDao = database.transactionDao(),
-            categoryRepository = roomCategoryRepository,
-            paymentMethodRepository = roomPaymentMethodRepository,
-            authRepository = authRepository,
-            remoteStore = remoteStore
-        )
-    }
-
-    private val roomRecurringTransactionRepository by lazy {
-        RoomRecurringTransactionRepository(
-            recurringTransactionDao = database.recurringTransactionDao(),
-            transactionDao = database.transactionDao(),
-            authRepository = authRepository,
-            remoteStore = remoteStore
-        )
-    }
+    private val roomCategoryRepository get() = appComponent.roomCategoryRepository
+    private val roomPaymentMethodRepository get() = appComponent.roomPaymentMethodRepository
+    private val roomAccountRepository get() = appComponent.roomAccountRepository
+    private val roomCreditCardRepository get() = appComponent.roomCreditCardRepository
+    private val roomTransactionRepository get() = appComponent.roomTransactionRepository
+    private val roomRecurringTransactionRepository get() = appComponent.roomRecurringTransactionRepository
 
     val categoryRepository: CategoryRepository get() = roomCategoryRepository
     val paymentMethodRepository: PaymentMethodRepository get() = roomPaymentMethodRepository

@@ -17,8 +17,11 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 import java.util.UUID
+import javax.inject.Inject
+import javax.inject.Singleton
 
-class RoomPaymentMethodRepository (
+@Singleton
+class RoomPaymentMethodRepository @Inject constructor(
     private val paymentMethodDao: PaymentMethodDao,
     private val authRepository: AuthRepository,
     private val remoteStore: RemoteStore

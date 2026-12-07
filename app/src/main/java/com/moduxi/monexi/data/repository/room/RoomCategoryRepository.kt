@@ -18,8 +18,11 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 import java.util.UUID
+import javax.inject.Inject
+import javax.inject.Singleton
 
-class RoomCategoryRepository(
+@Singleton
+class RoomCategoryRepository @Inject constructor(
     private val categoryDao: CategoryDao,
     private val authRepository: AuthRepository,
     private val remoteStore: RemoteStore

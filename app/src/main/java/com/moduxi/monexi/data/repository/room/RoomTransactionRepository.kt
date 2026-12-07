@@ -21,6 +21,8 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
+import javax.inject.Inject
+import javax.inject.Singleton
 
 /** Documento do lançamento no Firestore. */
 internal fun TransactionEntity.toRemoteMap(userId: String): HashMap<String, Any?> = hashMapOf(
@@ -45,7 +47,8 @@ internal fun TransactionEntity.toRemoteMap(userId: String): HashMap<String, Any?
     "recurringTransactionId" to recurringTransactionId
 )
 
-class RoomTransactionRepository(
+@Singleton
+class RoomTransactionRepository @Inject constructor(
     private val transactionDao: TransactionDao,
     private val categoryRepository: CategoryRepository,
     private val paymentMethodRepository: PaymentMethodRepository,

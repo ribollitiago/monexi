@@ -18,8 +18,11 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
+import javax.inject.Inject
+import javax.inject.Singleton
 
-class RoomRecurringTransactionRepository(
+@Singleton
+class RoomRecurringTransactionRepository @Inject constructor(
     private val recurringTransactionDao: RecurringTransactionDao,
     private val transactionDao: TransactionDao,
     private val authRepository: AuthRepository,
