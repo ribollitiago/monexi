@@ -32,11 +32,10 @@ import kotlinx.coroutines.launch
 
 class MonexiApplication : Application() {
 
-    lateinit var appComponent: AppComponent
-        private set
-    val onboardingPrefs by lazy { OnboardingPrefs(this) }
-    val privacyManager by lazy { PrivacyManager(this) }
-    val database: MonexiDatabase by lazy { MonexiDatabase.getInstance(this) }
+    val themeManager get() = appComponent.themeManager
+    val onboardingPrefs get() = appComponent.onboardingPrefs
+    val privacyManager get() = appComponent.privacyManager
+    val database: MonexiDatabase get() = appComponent.database
 
     val authRepository: AuthRepository by lazy { FirebaseAuthRepository() }
 
@@ -126,9 +125,13 @@ class MonexiApplication : Application() {
         )
     }
 
+    lateinit var appComponent: AppComponent
+        private set
+
     override fun onCreate() {
-        super.onCreate()
         appComponent = DaggerAppComponent.factory().create(this)
+        super.onCreate()
+
         // Dados padrão com id fixo + reparo de instalações antigas (local, funciona sem internet e sem login).
         // A sincronização com a nuvem e a geração dos recorrentes ficam no SyncManager,
         // chamado no login e na abertura da Home.
@@ -136,6 +139,4 @@ class MonexiApplication : Application() {
             syncManager.ensureLocalDefaults()
         }
     }
-
-    val themeManager get() = appComponent.themeManager
 }
