@@ -16,6 +16,8 @@ import com.moduxi.monexi.data.sync.DefaultDataRepair
 import com.moduxi.monexi.data.sync.RemoteStore
 import com.moduxi.monexi.data.sync.SyncManager
 import com.moduxi.monexi.data.sync.SyncOutbox
+import com.moduxi.monexi.di.AppComponent
+import com.moduxi.monexi.di.DaggerAppComponent
 import com.moduxi.monexi.domain.repository.AccountRepository
 import com.moduxi.monexi.domain.repository.AuthRepository
 import com.moduxi.monexi.domain.repository.CategoryRepository
@@ -29,7 +31,9 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 class MonexiApplication : Application() {
-    val themeManager by lazy { ThemeManager(this) }
+
+    lateinit var appComponent: AppComponent
+        private set
     val onboardingPrefs by lazy { OnboardingPrefs(this) }
     val privacyManager by lazy { PrivacyManager(this) }
     val database: MonexiDatabase by lazy { MonexiDatabase.getInstance(this) }
@@ -124,7 +128,7 @@ class MonexiApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
-
+        appComponent = DaggerAppComponent.factory().create(this)
         // Dados padrão com id fixo + reparo de instalações antigas (local, funciona sem internet e sem login).
         // A sincronização com a nuvem e a geração dos recorrentes ficam no SyncManager,
         // chamado no login e na abertura da Home.
@@ -132,4 +136,6 @@ class MonexiApplication : Application() {
             syncManager.ensureLocalDefaults()
         }
     }
+
+    val themeManager get() = appComponent.themeManager
 }

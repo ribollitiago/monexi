@@ -6,10 +6,13 @@ import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.preferencesDataStore
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import javax.inject.Inject
+import javax.inject.Singleton
 
 private val Context.privacyDataStore by preferencesDataStore(name = "privacy_prefs")
 
-class PrivacyManager(private val context: Context) {
+@Singleton
+class PrivacyManager @Inject constructor(private val context: Context) {
 
     private val IS_BALANCE_VISIBLE = booleanPreferencesKey("is_balance_visible")
     private val IS_BIOMETRIC_ENABLED = booleanPreferencesKey("is_biometric_enabled")
