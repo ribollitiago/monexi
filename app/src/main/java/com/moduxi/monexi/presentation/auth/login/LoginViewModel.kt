@@ -17,14 +17,10 @@ import com.moduxi.monexi.domain.repository.CreditCardRepository
 import com.moduxi.monexi.domain.repository.PaymentMethodRepository
 import com.moduxi.monexi.domain.repository.TransactionRepository
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class LoginViewModel(
+class LoginViewModel @Inject constructor(
     private val authRepository: AuthRepository,
-    private val transactionRepository: TransactionRepository,
-    private val categoryRepository: CategoryRepository,
-    private val paymentMethodRepository: PaymentMethodRepository,
-    private val accountRepository: AccountRepository,
-    private val creditCardRepository: CreditCardRepository,
     private val syncManager: SyncManager
 ) : ViewModel() {
 
@@ -69,22 +65,5 @@ class LoginViewModel(
 
     fun clearError() {
         uiState = uiState.copy(errorMessage = null)
-    }
-
-    companion object {
-        val Factory: ViewModelProvider.Factory = viewModelFactory {
-            initializer {
-                val application = this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as MonexiApplication
-                LoginViewModel(
-                    authRepository = application.authRepository,
-                    transactionRepository = application.transactionRepository,
-                    categoryRepository = application.categoryRepository,
-                    paymentMethodRepository = application.paymentMethodRepository,
-                    accountRepository = application.accountRepository,
-                    creditCardRepository = application.creditCardRepository,
-                    syncManager = application.syncManager
-                )
-            }
-        }
     }
 }

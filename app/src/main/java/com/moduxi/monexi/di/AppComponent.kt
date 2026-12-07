@@ -1,6 +1,7 @@
 package com.moduxi.monexi.di
 
 import android.content.Context
+import androidx.lifecycle.ViewModelProvider
 import com.moduxi.monexi.data.local.MonexiDatabase
 import com.moduxi.monexi.data.repository.local.OnboardingPrefs
 import com.moduxi.monexi.data.repository.local.PrivacyManager
@@ -20,7 +21,7 @@ import dagger.Component
 import javax.inject.Singleton
 
 @Singleton
-@Component(modules = [DatabaseModule::class, RepositoryModule::class, FirebaseModule::class])
+@Component(modules = [DatabaseModule::class, RepositoryModule::class, FirebaseModule::class, ViewModelModule::class])
 interface AppComponent {
 
     @Component.Factory
@@ -42,4 +43,5 @@ interface AppComponent {
     val roomCreditCardRepository: RoomCreditCardRepository
     val roomTransactionRepository: RoomTransactionRepository
     val roomRecurringTransactionRepository: RoomRecurringTransactionRepository
+    val viewModelFactory: ViewModelProvider.Factory
 }
