@@ -16,6 +16,8 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import javax.inject.Inject
+import javax.inject.Singleton
 
 /**
  * Ponto único de sincronização (login e abertura do app).
@@ -30,7 +32,9 @@ import kotlinx.coroutines.withTimeoutOrNull
  *
  * Sem internet nada trava: as etapas de rede têm tempo limite e o app segue com o Room.
  */
-class SyncManager(
+
+@Singleton
+class SyncManager @Inject constructor(
     private val database: MonexiDatabase,
     private val authRepository: AuthRepository,
     private val defaultDataRepair: DefaultDataRepair,

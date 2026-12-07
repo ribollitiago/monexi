@@ -9,12 +9,15 @@ import com.moduxi.monexi.domain.repository.TransactionRepository
 import kotlinx.coroutines.flow.first
 import java.util.Calendar
 import java.util.UUID
+import javax.inject.Inject
+import javax.inject.Singleton
 
 /** Id do lançamento de uma recorrência em um mês (month = Calendar.MONTH, 0 = janeiro). */
 fun occurrenceId(recurringId: String, year: Int, month: Int): String =
     "rec_${recurringId}_${year}_${(month + 1).toString().padStart(2, '0')}"
 
-class GenerateRecurringTransactionsUseCase(
+@Singleton
+class GenerateRecurringTransactionsUseCase @Inject constructor(
     private val recurringTransactionRepository: RecurringTransactionRepository,
     private val transactionRepository: TransactionRepository,
     private val categoryRepository: CategoryRepository,

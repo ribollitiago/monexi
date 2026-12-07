@@ -28,7 +28,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 class MonexiApplication : Application() {
-
     val themeManager get() = appComponent.themeManager
     val onboardingPrefs get() = appComponent.onboardingPrefs
     val privacyManager get() = appComponent.privacyManager
@@ -38,6 +37,7 @@ class MonexiApplication : Application() {
 
     val syncOutbox get() = appComponent.syncOutbox
     val remoteStore get() = appComponent.remoteStore
+    val syncManager get() = appComponent.syncManager
 
     // Implementações concretas: o SyncManager precisa delas para o envio completo
     private val roomCategoryRepository get() = appComponent.roomCategoryRepository
@@ -53,28 +53,6 @@ class MonexiApplication : Application() {
     val creditCardRepository: CreditCardRepository get() = roomCreditCardRepository
     val transactionRepository: TransactionRepository get() = roomTransactionRepository
     val recurringTransactionRepository: RecurringTransactionRepository get() = roomRecurringTransactionRepository
-
-    val syncManager by lazy {
-        SyncManager(
-            database = database,
-            authRepository = authRepository,
-            defaultDataRepair = DefaultDataRepair(database, syncOutbox),
-            outbox = syncOutbox,
-            remoteStore = remoteStore,
-            categoryRepository = roomCategoryRepository,
-            paymentMethodRepository = roomPaymentMethodRepository,
-            accountRepository = roomAccountRepository,
-            creditCardRepository = roomCreditCardRepository,
-            recurringTransactionRepository = roomRecurringTransactionRepository,
-            transactionRepository = roomTransactionRepository,
-            generateRecurringTransactions = GenerateRecurringTransactionsUseCase(
-                recurringTransactionRepository = roomRecurringTransactionRepository,
-                transactionRepository = roomTransactionRepository,
-                categoryRepository = roomCategoryRepository,
-                paymentMethodRepository = roomPaymentMethodRepository
-            )
-        )
-    }
 
     lateinit var appComponent: AppComponent
         private set

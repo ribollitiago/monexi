@@ -3,6 +3,8 @@ package com.moduxi.monexi.data.sync
 import androidx.room.withTransaction
 import com.moduxi.monexi.data.local.DefaultData
 import com.moduxi.monexi.data.local.MonexiDatabase
+import javax.inject.Inject
+import javax.inject.Singleton
 
 /**
  * Garante as categorias e formas de pagamento padrão com ids fixos e conserta
@@ -10,11 +12,11 @@ import com.moduxi.monexi.data.local.MonexiDatabase
  * recorrências passam a apontar para o id fixo e a linha antiga é removida.
  * Pode rodar em toda abertura do app: quando não há nada a consertar, não faz nada.
  */
-class DefaultDataRepair(
+@Singleton
+class DefaultDataRepair @Inject constructor(
     private val database: MonexiDatabase,
     private val outbox: SyncOutbox
 ) {
-
     suspend fun ensureDefaultsAndRepair() {
         val categoryDao = database.categoryDao()
         val paymentMethodDao = database.paymentMethodDao()

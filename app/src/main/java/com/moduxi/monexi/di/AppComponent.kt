@@ -12,6 +12,7 @@ import com.moduxi.monexi.data.repository.room.RoomPaymentMethodRepository
 import com.moduxi.monexi.data.repository.room.RoomRecurringTransactionRepository
 import com.moduxi.monexi.data.repository.room.RoomTransactionRepository
 import com.moduxi.monexi.data.sync.RemoteStore
+import com.moduxi.monexi.data.sync.SyncManager
 import com.moduxi.monexi.data.sync.SyncOutbox
 import com.moduxi.monexi.domain.repository.AuthRepository
 import dagger.BindsInstance
@@ -33,6 +34,7 @@ interface AppComponent {
     val database: MonexiDatabase
     val authRepository: AuthRepository
     val syncOutbox: SyncOutbox
+    val syncManager: SyncManager
     val remoteStore: RemoteStore
     val roomCategoryRepository: RoomCategoryRepository
     val roomPaymentMethodRepository: RoomPaymentMethodRepository
