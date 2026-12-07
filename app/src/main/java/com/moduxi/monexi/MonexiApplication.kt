@@ -3,15 +3,12 @@ package com.moduxi.monexi
 import android.app.Application
 import com.moduxi.monexi.data.local.MonexiDatabase
 import com.moduxi.monexi.data.repository.FirebaseAuthRepository
-import com.moduxi.monexi.data.repository.RoomAccountRepository
-import com.moduxi.monexi.data.repository.RoomCategoryRepository
-import com.moduxi.monexi.data.repository.RoomCreditCardRepository
-import com.moduxi.monexi.data.repository.RoomPaymentMethodRepository
-import com.moduxi.monexi.data.repository.RoomRecurringTransactionRepository
-import com.moduxi.monexi.data.repository.RoomTransactionRepository
-import com.moduxi.monexi.data.repository.local.OnboardingPrefs
-import com.moduxi.monexi.data.repository.local.PrivacyManager
-import com.moduxi.monexi.data.repository.local.ThemeManager
+import com.moduxi.monexi.data.repository.room.RoomAccountRepository
+import com.moduxi.monexi.data.repository.room.RoomCategoryRepository
+import com.moduxi.monexi.data.repository.room.RoomCreditCardRepository
+import com.moduxi.monexi.data.repository.room.RoomPaymentMethodRepository
+import com.moduxi.monexi.data.repository.room.RoomRecurringTransactionRepository
+import com.moduxi.monexi.data.repository.room.RoomTransactionRepository
 import com.moduxi.monexi.data.sync.DefaultDataRepair
 import com.moduxi.monexi.data.sync.RemoteStore
 import com.moduxi.monexi.data.sync.SyncManager
@@ -37,11 +34,10 @@ class MonexiApplication : Application() {
     val privacyManager get() = appComponent.privacyManager
     val database: MonexiDatabase get() = appComponent.database
 
-    val authRepository: AuthRepository by lazy { FirebaseAuthRepository() }
+    val authRepository: AuthRepository get() = appComponent.authRepository
 
-    // Fila de envios pendentes e escrita no Firestore sem bloquear (offline-first)
-    val syncOutbox by lazy { SyncOutbox(this) }
-    val remoteStore by lazy { RemoteStore(authRepository, syncOutbox) }
+    val syncOutbox get() = appComponent.syncOutbox
+    val remoteStore get() = appComponent.remoteStore
 
     // Implementações concretas: o SyncManager precisa delas para o envio completo
     private val roomCategoryRepository by lazy {

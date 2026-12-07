@@ -1,4 +1,4 @@
-package com.moduxi.monexi.data.repository
+package com.moduxi.monexi.data.repository.room
 
 import com.google.firebase.firestore.FirebaseFirestore
 import com.moduxi.monexi.data.local.dao.RecurringTransactionDao

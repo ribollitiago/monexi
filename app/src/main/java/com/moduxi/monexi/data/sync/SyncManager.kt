@@ -2,12 +2,12 @@ package com.moduxi.monexi.data.sync
 
 import android.util.Log
 import com.moduxi.monexi.data.local.MonexiDatabase
-import com.moduxi.monexi.data.repository.RoomAccountRepository
-import com.moduxi.monexi.data.repository.RoomCategoryRepository
-import com.moduxi.monexi.data.repository.RoomCreditCardRepository
-import com.moduxi.monexi.data.repository.RoomPaymentMethodRepository
-import com.moduxi.monexi.data.repository.RoomRecurringTransactionRepository
-import com.moduxi.monexi.data.repository.RoomTransactionRepository
+import com.moduxi.monexi.data.repository.room.RoomAccountRepository
+import com.moduxi.monexi.data.repository.room.RoomCategoryRepository
+import com.moduxi.monexi.data.repository.room.RoomCreditCardRepository
+import com.moduxi.monexi.data.repository.room.RoomPaymentMethodRepository
+import com.moduxi.monexi.data.repository.room.RoomRecurringTransactionRepository
+import com.moduxi.monexi.data.repository.room.RoomTransactionRepository
 import com.moduxi.monexi.domain.repository.AuthRepository
 import com.moduxi.monexi.domain.usecase.GenerateRecurringTransactionsUseCase
 import kotlinx.coroutines.Dispatchers

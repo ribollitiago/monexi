@@ -1,4 +1,4 @@
-package com.moduxi.monexi.data.repository
+package com.moduxi.monexi.data.repository.room
 
 import android.util.Log
 import com.google.firebase.firestore.FirebaseFirestore
