@@ -21,7 +21,7 @@ import dagger.Component
 import javax.inject.Singleton
 
 @Singleton
-@Component(modules = [DatabaseModule::class, RepositoryModule::class, FirebaseModule::class, ViewModelModule::class])
+@Component(modules = [DatabaseModule::class, RepositoryModule::class, FirebaseModule::class, NetworkModule::class, ViewModelModule::class])
 interface AppComponent {
 
     @Component.Factory

@@ -47,12 +47,13 @@ import com.moduxi.monexi.ui.theme.CurrencyVisualTransformation
 import com.moduxi.monexi.ui.theme.MonexiTheme
 import com.moduxi.monexi.ui.theme.toCategoryIcon
 import com.moduxi.monexi.ui.theme.toComposeColor
+import com.moduxi.monexi.di.daggerViewModelFactory
 
 @Composable
 fun EditCreditCardScreen(
     onCreditCardSaved: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: EditCreditCardViewModel = viewModel(factory = EditCreditCardViewModel.Factory)
+    viewModel: EditCreditCardViewModel = viewModel(factory = daggerViewModelFactory())
 ) {
     val uiState by viewModel.uiState.collectAsState()
 

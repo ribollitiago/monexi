@@ -67,6 +67,7 @@ import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
+import com.moduxi.monexi.di.daggerViewModelFactory
 
 @Composable
 fun TransactionScreen(
@@ -75,7 +76,7 @@ fun TransactionScreen(
     onNavigateToBankAccounts: () -> Unit = {},
     onCancel: () -> Unit = onTransactionSaved,
     modifier: Modifier = Modifier,
-    viewModel: TransactionViewModel = viewModel(factory = TransactionViewModel.Factory)
+    viewModel: TransactionViewModel = viewModel(factory = daggerViewModelFactory())
 ) {
     val uiState by viewModel.uiState.collectAsState()
     var showDeleteInstallmentsDialog by remember { mutableStateOf(false) }

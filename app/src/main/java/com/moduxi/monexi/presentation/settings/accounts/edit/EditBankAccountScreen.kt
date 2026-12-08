@@ -46,12 +46,13 @@ import com.moduxi.monexi.ui.theme.CurrencyVisualTransformation
 import com.moduxi.monexi.ui.theme.MonexiTheme
 import com.moduxi.monexi.ui.theme.toCategoryIcon
 import com.moduxi.monexi.ui.theme.toComposeColor
+import com.moduxi.monexi.di.daggerViewModelFactory
 
 @Composable
 fun EditBankAccountScreen(
     onBankAccountSaved: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: EditBankAccountViewModel = viewModel(factory = EditBankAccountViewModel.Factory)
+    viewModel: EditBankAccountViewModel = viewModel(factory = daggerViewModelFactory())
 ) {
     val uiState by viewModel.uiState.collectAsState()
 

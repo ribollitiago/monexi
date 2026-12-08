@@ -47,12 +47,13 @@ import com.moduxi.monexi.ui.theme.CurrencyVisualTransformation
 import com.moduxi.monexi.ui.theme.MonexiTheme
 import com.moduxi.monexi.ui.theme.toCategoryIcon
 import com.moduxi.monexi.ui.theme.toComposeColor
+import com.moduxi.monexi.di.daggerViewModelFactory
 
 @Composable
 fun EditCategoriesScreen(
     onCategorySaved: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: EditCategoriesViewModel = viewModel(factory = EditCategoriesViewModel.Factory)
+    viewModel: EditCategoriesViewModel = viewModel(factory = daggerViewModelFactory())
 ) {
     val uiState by viewModel.uiState.collectAsState()
 

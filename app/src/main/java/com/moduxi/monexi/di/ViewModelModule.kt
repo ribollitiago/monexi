@@ -19,6 +19,14 @@ import com.moduxi.monexi.presentation.settings.credit.archived.ArchivedCreditCar
 import com.moduxi.monexi.presentation.settings.credit.CreditCardViewModel
 import com.moduxi.monexi.presentation.settings.recurring.RecurringTransactionsViewModel
 import com.moduxi.monexi.presentation.settings.SettingsViewModel
+import com.moduxi.monexi.presentation.settings.accounts.edit.EditBankAccountViewModel
+import com.moduxi.monexi.presentation.settings.accounts.statement.BankAccountStatementViewModel
+import com.moduxi.monexi.presentation.settings.categories.edit.EditCategoriesViewModel
+import com.moduxi.monexi.presentation.settings.credit.bills.CreditCardBillsViewModel
+import com.moduxi.monexi.presentation.settings.credit.edit.EditCreditCardViewModel
+import com.moduxi.monexi.presentation.transaction.TransactionViewModel
+import com.moduxi.monexi.MainViewModel
+import com.moduxi.monexi.presentation.settings.report.ReportIssueViewModel
 
 @Module
 abstract class ViewModelModule {
@@ -95,4 +103,44 @@ abstract class ViewModelModule {
     @IntoMap
     @ViewModelKey(SettingsViewModel::class)
     abstract fun bindSettingsViewModel(viewModel: SettingsViewModel): ViewModel
+
+    @Binds
+    @IntoMap
+    @ViewModelKey(EditBankAccountViewModel::class)
+    abstract fun bindEditBankAccountViewModelFactory(factory: EditBankAccountViewModel.Factory): SavedStateViewModelFactory
+
+    @Binds
+    @IntoMap
+    @ViewModelKey(BankAccountStatementViewModel::class)
+    abstract fun bindBankAccountStatementViewModelFactory(factory: BankAccountStatementViewModel.Factory): SavedStateViewModelFactory
+
+    @Binds
+    @IntoMap
+    @ViewModelKey(EditCategoriesViewModel::class)
+    abstract fun bindEditCategoriesViewModelFactory(factory: EditCategoriesViewModel.Factory): SavedStateViewModelFactory
+
+    @Binds
+    @IntoMap
+    @ViewModelKey(CreditCardBillsViewModel::class)
+    abstract fun bindCreditCardBillsViewModelFactory(factory: CreditCardBillsViewModel.Factory): SavedStateViewModelFactory
+
+    @Binds
+    @IntoMap
+    @ViewModelKey(EditCreditCardViewModel::class)
+    abstract fun bindEditCreditCardViewModelFactory(factory: EditCreditCardViewModel.Factory): SavedStateViewModelFactory
+
+    @Binds
+    @IntoMap
+    @ViewModelKey(TransactionViewModel::class)
+    abstract fun bindTransactionViewModelFactory(factory: TransactionViewModel.Factory): SavedStateViewModelFactory
+
+    @Binds
+    @IntoMap
+    @ViewModelKey(MainViewModel::class)
+    abstract fun bindMainViewModel(viewModel: MainViewModel): ViewModel
+
+    @Binds
+    @IntoMap
+    @ViewModelKey(ReportIssueViewModel::class)
+    abstract fun bindReportIssueViewModel(viewModel: ReportIssueViewModel): ViewModel
 }
