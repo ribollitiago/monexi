@@ -1,11 +1,7 @@
 package com.moduxi.monexi.presentation.extract
 
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
-import com.moduxi.monexi.MonexiApplication
 import com.moduxi.monexi.domain.model.category.Category
 import com.moduxi.monexi.domain.model.payment.PaymentMethod
 import com.moduxi.monexi.domain.model.recurring.RecurringTransaction
@@ -25,8 +21,9 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
+import javax.inject.Inject
 
-class ExtractViewModel(
+class ExtractViewModel @Inject constructor(
     private val transactionRepository: TransactionRepository,
     private val accountRepository: AccountRepository,
     private val creditCardRepository: CreditCardRepository,
@@ -123,19 +120,4 @@ class ExtractViewModel(
         return formatted.replaceFirstChar { if (it.isLowerCase()) it.titlecase(Locale.forLanguageTag("pt-BR")) else it.toString() }
     }
 
-    companion object {
-        val Factory: ViewModelProvider.Factory = viewModelFactory {
-            initializer {
-                val application = this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as MonexiApplication
-                ExtractViewModel(
-                    transactionRepository = application.transactionRepository,
-                    accountRepository = application.accountRepository,
-                    creditCardRepository = application.creditCardRepository,
-                    recurringTransactionRepository = application.recurringTransactionRepository,
-                    categoryRepository = application.categoryRepository,
-                    paymentMethodRepository = application.paymentMethodRepository
-                )
-            }
-        }
-    }
 }

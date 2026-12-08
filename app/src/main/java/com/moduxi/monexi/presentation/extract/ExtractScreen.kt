@@ -58,6 +58,7 @@ import java.text.NumberFormat
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import com.moduxi.monexi.di.daggerViewModelFactory
 
 @Composable
 fun ExtractScreen(
@@ -65,7 +66,7 @@ fun ExtractScreen(
     onNavigateToBillDetail: (String, Int, Int) -> Unit = { _, _, _ -> },
     onNavigateToScheduledRecurring: (String, Long) -> Unit = { _, _ -> },
     modifier: Modifier = Modifier,
-    viewModel: ExtractViewModel = viewModel(factory = ExtractViewModel.Factory)
+    viewModel: ExtractViewModel = viewModel(factory = daggerViewModelFactory())
 ) {
     val uiState by viewModel.uiState.collectAsState()
 

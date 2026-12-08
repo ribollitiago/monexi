@@ -1,11 +1,7 @@
 package com.moduxi.monexi.presentation.settings.categories.archived
 
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
-import com.moduxi.monexi.MonexiApplication
 import com.moduxi.monexi.domain.model.category.Category
 import com.moduxi.monexi.domain.repository.CategoryRepository
 import kotlinx.coroutines.flow.SharingStarted
@@ -13,8 +9,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class ArchivedCategoriesViewModel(
+class ArchivedCategoriesViewModel @Inject constructor(
     private val categoryRepository: CategoryRepository
 ) : ViewModel() {
 
@@ -36,14 +33,4 @@ class ArchivedCategoriesViewModel(
         }
     }
 
-    companion object {
-        val Factory: ViewModelProvider.Factory = viewModelFactory {
-            initializer {
-                val application = (this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as MonexiApplication)
-                ArchivedCategoriesViewModel(
-                    application.categoryRepository
-                )
-            }
-        }
-    }
 }

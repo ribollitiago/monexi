@@ -1,11 +1,7 @@
 package com.moduxi.monexi.presentation.onboarding
 
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
-import com.moduxi.monexi.MonexiApplication
 import com.moduxi.monexi.data.repository.local.OnboardingPrefs
 import com.moduxi.monexi.domain.model.account.Account
 import com.moduxi.monexi.domain.model.category.Category
@@ -20,8 +16,9 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class OnboardingViewModel(
+class OnboardingViewModel @Inject constructor(
     private val accountRepository: AccountRepository,
     private val creditCardRepository: CreditCardRepository,
     private val categoryRepository: CategoryRepository,
@@ -169,18 +166,4 @@ class OnboardingViewModel(
         onDone()
     }
 
-    companion object {
-        val Factory: ViewModelProvider.Factory = viewModelFactory {
-            initializer {
-                val application = (this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as MonexiApplication)
-                OnboardingViewModel(
-                    accountRepository = application.accountRepository,
-                    creditCardRepository = application.creditCardRepository,
-                    categoryRepository = application.categoryRepository,
-                    onboardingPrefs = application.onboardingPrefs,
-                    authRepository = application.authRepository
-                )
-            }
-        }
-    }
 }

@@ -42,6 +42,7 @@ import com.moduxi.monexi.domain.model.transaction.TransactionType
 import com.moduxi.monexi.ui.theme.MonexiTheme
 import com.moduxi.monexi.ui.theme.toCategoryIcon
 import com.moduxi.monexi.ui.theme.toComposeColor
+import com.moduxi.monexi.di.daggerViewModelFactory
 
 @Composable
 fun CategoriesScreen(
@@ -49,7 +50,7 @@ fun CategoriesScreen(
     onNavigateArchived: () -> Unit,
     onNavigateEdit: (String?) -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: CategoriesViewModel = viewModel(factory = CategoriesViewModel.Factory)
+    viewModel: CategoriesViewModel = viewModel(factory = daggerViewModelFactory())
 ) {
     val uiState by viewModel.uiState.collectAsState()
 

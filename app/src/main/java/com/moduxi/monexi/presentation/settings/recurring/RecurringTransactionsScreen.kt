@@ -45,13 +45,14 @@ import java.text.NumberFormat
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import com.moduxi.monexi.di.daggerViewModelFactory
 
 @Composable
 fun RecurringTransactionsScreen(
     onNavigateBack: () -> Unit,
     onNavigateToEdit: (String) -> Unit = {},
     modifier: Modifier = Modifier,
-    viewModel: RecurringTransactionsViewModel = viewModel(factory = RecurringTransactionsViewModel.Factory)
+    viewModel: RecurringTransactionsViewModel = viewModel(factory = daggerViewModelFactory())
 ) {
     val uiState by viewModel.uiState.collectAsState()
 

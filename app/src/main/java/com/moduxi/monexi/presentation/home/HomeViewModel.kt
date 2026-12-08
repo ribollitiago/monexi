@@ -1,11 +1,7 @@
 package com.moduxi.monexi.presentation.home
 
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
-import com.moduxi.monexi.MonexiApplication
 import com.moduxi.monexi.data.repository.local.PrivacyManager
 import com.moduxi.monexi.data.sync.SyncManager
 import com.moduxi.monexi.domain.model.account.Account
@@ -34,8 +30,9 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
+import javax.inject.Inject
 
-class HomeViewModel(
+class HomeViewModel @Inject constructor(
     private val transactionRepository: TransactionRepository,
     private val accountRepository: AccountRepository,
     private val creditCardRepository: CreditCardRepository,
@@ -187,21 +184,4 @@ class HomeViewModel(
         }
     }
 
-    companion object {
-        val Factory: ViewModelProvider.Factory = viewModelFactory {
-            initializer {
-                val application = this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as MonexiApplication
-                HomeViewModel(
-                    application.transactionRepository,
-                    application.accountRepository,
-                    application.creditCardRepository,
-                    application.recurringTransactionRepository,
-                    application.categoryRepository,
-                    application.paymentMethodRepository,
-                    application.syncManager,
-                    application.privacyManager
-                )
-            }
-        }
-    }
 }
