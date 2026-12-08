@@ -2,7 +2,6 @@ package com.moduxi.monexi.presentation.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.moduxi.monexi.data.sync.SyncManager
 import com.moduxi.monexi.domain.model.account.Account
 import com.moduxi.monexi.domain.model.category.Category
 import com.moduxi.monexi.domain.model.creditcard.CreditCard
@@ -31,6 +30,7 @@ import java.util.Date
 import java.util.Locale
 import javax.inject.Inject
 import com.moduxi.monexi.domain.repository.PrivacyRepository
+import com.moduxi.monexi.domain.repository.SyncRepository
 
 class HomeViewModel @Inject constructor(
     private val transactionRepository: TransactionRepository,
@@ -39,7 +39,7 @@ class HomeViewModel @Inject constructor(
     private val recurringTransactionRepository: RecurringTransactionRepository,
     private val categoryRepository: CategoryRepository,
     private val paymentMethodRepository: PaymentMethodRepository,
-    private val syncManager: SyncManager,
+    private val syncRepository: SyncRepository,
     private val privacyManager: PrivacyRepository
 ) : ViewModel() {
 
@@ -180,7 +180,7 @@ class HomeViewModel @Inject constructor(
 
     fun syncTransactions() {
         viewModelScope.launch {
-            syncManager.syncAll()
+            syncRepository.syncAll()
         }
     }
 
