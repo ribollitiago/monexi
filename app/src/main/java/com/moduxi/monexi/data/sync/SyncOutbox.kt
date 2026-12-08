@@ -2,6 +2,8 @@ package com.moduxi.monexi.data.sync
 
 import android.content.Context
 import org.json.JSONObject
+import javax.inject.Inject
+import javax.inject.Singleton
 
 /** Uma gravação que ainda não foi confirmada pelo Firestore. */
 data class PendingOp(
@@ -21,7 +23,8 @@ data class PendingOp(
  * Fica em SharedPreferences para sobreviver ao fechamento do app e não exigir mudança
  * no schema do Room.
  */
-class SyncOutbox(context: Context) {
+@Singleton
+class SyncOutbox @Inject constructor(context: Context) {
 
     private val prefs = context.getSharedPreferences("monexi_sync_outbox", Context.MODE_PRIVATE)
     private val flags = context.getSharedPreferences("monexi_sync_flags", Context.MODE_PRIVATE)

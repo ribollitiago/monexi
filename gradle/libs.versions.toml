@@ -15,7 +15,8 @@ ui = "1.12.0"
 datastore = "1.2.1"
 roomKtx = "2.8.4"
 room = "2.8.0"
-ksp = "2.2.10-2.0.2"
+ksp = "2.3.9"
+dagger = "2.60.1"
 coroutines = "1.10.2"
 splashscreen = "1.0.1"
 foundation = "1.12.1"
@@ -45,6 +46,8 @@ androidx-datastore-preferences = { group = "androidx.datastore", name = "datasto
 androidx-room-ktx = { group = "androidx.room", name = "room-ktx", version.ref = "roomKtx" }
 androidx-room-runtime = { group = "androidx.room", name = "room-runtime", version.ref = "room" }
 androidx-room-compiler = { group = "androidx.room", name = "room-compiler", version.ref = "room" }
+dagger = { group = "com.google.dagger", name = "dagger", version.ref = "dagger" }
+dagger-compiler = { group = "com.google.dagger", name = "dagger-compiler", version.ref = "dagger" }
 kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutines" }
 androidx-core-splashscreen = { group = "androidx.core", name = "core-splashscreen", version.ref = "splashscreen" }
 androidx-compose-foundation = { group = "androidx.compose.foundation", name = "foundation", version.ref = "foundation" }

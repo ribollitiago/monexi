@@ -36,13 +36,14 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.moduxi.monexi.ui.components.DropdownField
 import com.moduxi.monexi.ui.theme.MonexiTheme
+import com.moduxi.monexi.di.daggerViewModelFactory
 
 @Composable
 fun ReportIssueScreen(
     onNavigateBack: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val viewModel: ReportIssueViewModel = viewModel(factory = ReportIssueViewModel.Factory)
+    val viewModel: ReportIssueViewModel = viewModel(factory = daggerViewModelFactory())
     val uiState by viewModel.uiState.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
 

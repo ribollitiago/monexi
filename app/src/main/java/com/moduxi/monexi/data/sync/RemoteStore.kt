@@ -4,6 +4,8 @@ import android.util.Log
 import com.google.firebase.firestore.FirebaseFirestore
 import com.moduxi.monexi.domain.repository.AuthRepository
 import java.util.concurrent.ConcurrentHashMap
+import javax.inject.Inject
+import javax.inject.Singleton
 
 /**
  * Escrita no Firestore sem bloquear quem chamou (offline-first).
@@ -12,7 +14,8 @@ import java.util.concurrent.ConcurrentHashMap
  * disparada sem esperar o servidor. Quando o servidor confirma, sai da fila. O que
  * falhar continua na fila e é reenviado em [pushPending].
  */
-class RemoteStore(
+@Singleton
+class RemoteStore @Inject constructor(
     private val authRepository: AuthRepository,
     private val outbox: SyncOutbox
 ) {

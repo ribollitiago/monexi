@@ -1,18 +1,15 @@
 package com.moduxi.monexi.presentation.settings.report
 
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
-import com.moduxi.monexi.MonexiApplication
 import com.moduxi.monexi.data.repository.GithubIssueRepository
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import javax.inject.Inject
 
-class ReportIssueViewModel(
+class ReportIssueViewModel @Inject constructor(
     private val githubIssueRepository: GithubIssueRepository
 ) : ViewModel() {
 
@@ -73,16 +70,4 @@ class ReportIssueViewModel(
         }
     }
 
-    companion object {
-        val Factory: ViewModelProvider.Factory = viewModelFactory {
-            initializer {
-                val app = this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as MonexiApplication
-                ReportIssueViewModel(
-                    githubIssueRepository = GithubIssueRepository(
-                        authRepository = app.authRepository
-                    )
-                )
-            }
-        }
-    }
 }

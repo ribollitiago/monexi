@@ -42,6 +42,7 @@ import com.moduxi.monexi.ui.theme.toCategoryIcon
 import com.moduxi.monexi.ui.theme.toComposeColor
 import java.text.NumberFormat
 import java.util.Locale
+import com.moduxi.monexi.di.daggerViewModelFactory
 
 @Composable
 fun BankAccountScreen(
@@ -50,7 +51,7 @@ fun BankAccountScreen(
     onNavigateNew: () -> Unit,
     onNavigateStatement: (String) -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: BankAccountViewModel = viewModel(factory = BankAccountViewModel.Factory)
+    viewModel: BankAccountViewModel = viewModel(factory = daggerViewModelFactory())
 ) {
     val uiState by viewModel.uiState.collectAsState()
 

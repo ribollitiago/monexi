@@ -2,12 +2,7 @@ package com.moduxi.monexi.presentation.settings.accounts.edit
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
-import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
-import com.moduxi.monexi.MonexiApplication
 import com.moduxi.monexi.domain.model.account.Account
 import com.moduxi.monexi.domain.model.account.AccountType
 import com.moduxi.monexi.domain.repository.AccountRepository
@@ -16,11 +11,15 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import dagger.assisted.Assisted
+import dagger.assisted.AssistedFactory
+import dagger.assisted.AssistedInject
+import com.moduxi.monexi.di.SavedStateViewModelFactory
 
-class EditBankAccountViewModel(
+class EditBankAccountViewModel @AssistedInject constructor(
     private val accountRepository: AccountRepository,
     private val authRepository: AuthRepository,
-    savedStateHandle: SavedStateHandle
+    @Assisted savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(EditBankAccountUiState())
@@ -134,17 +133,10 @@ class EditBankAccountViewModel(
         }
     }
 
-    companion object {
-        val Factory: ViewModelProvider.Factory = viewModelFactory {
-            initializer {
-                val application = (this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as MonexiApplication)
-                val savedStateHandle = createSavedStateHandle()
-                EditBankAccountViewModel(
-                    accountRepository = application.accountRepository,
-                    authRepository = application.authRepository,
-                    savedStateHandle = savedStateHandle
-                )
-            }
-        }
+
+    @AssistedFactory
+    interface Factory : SavedStateViewModelFactory {
+        override fun create(handle: SavedStateHandle): EditBankAccountViewModel
     }
+
 }

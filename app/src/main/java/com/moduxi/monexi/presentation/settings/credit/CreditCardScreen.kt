@@ -38,6 +38,7 @@ import com.moduxi.monexi.domain.model.creditcard.CreditCard
 import com.moduxi.monexi.ui.theme.MonexiTheme
 import com.moduxi.monexi.ui.theme.toCategoryIcon
 import com.moduxi.monexi.ui.theme.toComposeColor
+import com.moduxi.monexi.di.daggerViewModelFactory
 
 @Composable
 fun CreditCardScreen(
@@ -46,7 +47,7 @@ fun CreditCardScreen(
     onNavigateNew: () -> Unit,
     onNavigateBills: (String) -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: CreditCardViewModel = viewModel(factory = CreditCardViewModel.Factory)
+    viewModel: CreditCardViewModel = viewModel(factory = daggerViewModelFactory())
 ) {
     val uiState by viewModel.uiState.collectAsState()
 

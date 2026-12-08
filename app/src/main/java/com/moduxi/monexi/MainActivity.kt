@@ -13,7 +13,7 @@ import com.moduxi.monexi.presentation.navigation.AppNavigation
 import com.moduxi.monexi.ui.theme.MonexiTheme
 
 class MainActivity : FragmentActivity() {
-    private val viewModel: MainViewModel by viewModels { MainViewModel.Factory }
+    private val viewModel: MainViewModel by viewModels { (application as MonexiApplication).appComponent.viewModelFactory }
 
     override fun onCreate(savedInstanceState: Bundle?) {
 

@@ -8,6 +8,9 @@ import org.json.JSONObject
 import java.io.OutputStreamWriter
 import java.net.HttpURLConnection
 import java.net.URL
+import javax.inject.Inject
+import javax.inject.Named
+import javax.inject.Singleton
 
 data class IssueResponse(
     val number: Int,
@@ -16,9 +19,10 @@ data class IssueResponse(
     val state: String
 )
 
-class GithubIssueRepository(
+@Singleton
+class GithubIssueRepository @Inject constructor(
     private val authRepository: AuthRepository,
-    private val baseUrl: String = "https://apifinance.moduxi.com"
+    @Named("apiBaseUrl") private val baseUrl: String = "https://apifinance.moduxi.com"
 ) {
 
     suspend fun createIssue(type: String, title: String, body: String? = null): Result<IssueResponse> =

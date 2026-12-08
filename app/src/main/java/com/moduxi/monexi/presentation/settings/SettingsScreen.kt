@@ -28,6 +28,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.moduxi.monexi.ui.theme.MonexiTheme
+import com.moduxi.monexi.di.daggerViewModelFactory
 
 @Composable
 fun SettingsScreen(
@@ -40,7 +41,7 @@ fun SettingsScreen(
     modifier: Modifier = Modifier
 ) {
     val viewModel: SettingsViewModel = viewModel(
-        factory = SettingsViewModel.Factory
+        factory = daggerViewModelFactory()
     )
     val uiState by viewModel.uiState.collectAsState()
 
