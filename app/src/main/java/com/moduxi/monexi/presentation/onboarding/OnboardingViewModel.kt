@@ -2,7 +2,6 @@ package com.moduxi.monexi.presentation.onboarding
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.moduxi.monexi.data.repository.local.OnboardingPrefs
 import com.moduxi.monexi.domain.model.account.Account
 import com.moduxi.monexi.domain.model.category.Category
 import com.moduxi.monexi.domain.model.creditcard.CreditCard
@@ -17,12 +16,13 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import com.moduxi.monexi.domain.repository.OnboardingRepository
 
 class OnboardingViewModel @Inject constructor(
     private val accountRepository: AccountRepository,
     private val creditCardRepository: CreditCardRepository,
     private val categoryRepository: CategoryRepository,
-    private val onboardingPrefs: OnboardingPrefs,
+    private val onboardingPrefs: OnboardingRepository,
     private val authRepository: AuthRepository
 ) : ViewModel() {
 

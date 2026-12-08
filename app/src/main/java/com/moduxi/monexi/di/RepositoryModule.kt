@@ -18,6 +18,8 @@ import dagger.Binds
 import dagger.Module
 import com.moduxi.monexi.data.sync.SyncManager
 import com.moduxi.monexi.domain.repository.SyncRepository
+import com.moduxi.monexi.data.repository.local.OnboardingPrefs
+import com.moduxi.monexi.domain.repository.OnboardingRepository
 
 @Module
 abstract class RepositoryModule {
@@ -33,4 +35,7 @@ abstract class RepositoryModule {
 
     @Binds
     abstract fun bindSyncRepository(impl: SyncManager): SyncRepository
+
+    @Binds
+    abstract fun bindOnboardingRepository(impl: OnboardingPrefs): OnboardingRepository
 }
