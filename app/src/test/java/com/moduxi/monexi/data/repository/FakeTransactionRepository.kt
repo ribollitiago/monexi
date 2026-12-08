@@ -89,7 +89,11 @@ class FakeTransactionRepository(
         return Result.success(Unit)
     }
 
+    var clearLocalDataCalls = 0
+        private set
+
     override suspend fun clearLocalData() {
+        clearLocalDataCalls++
         transactionsState.value = emptyList()
     }
 }

@@ -20,6 +20,10 @@ import com.moduxi.monexi.data.sync.SyncManager
 import com.moduxi.monexi.domain.repository.SyncRepository
 import com.moduxi.monexi.data.repository.local.OnboardingPrefs
 import com.moduxi.monexi.domain.repository.OnboardingRepository
+import com.moduxi.monexi.data.repository.local.ThemeManager
+import com.moduxi.monexi.data.repository.local.PrivacyManager
+import com.moduxi.monexi.domain.repository.ThemeRepository
+import com.moduxi.monexi.domain.repository.PrivacyRepository
 
 @Module
 abstract class RepositoryModule {
@@ -38,4 +42,10 @@ abstract class RepositoryModule {
 
     @Binds
     abstract fun bindOnboardingRepository(impl: OnboardingPrefs): OnboardingRepository
+
+    @Binds
+    abstract fun bindThemeRepository(impl: ThemeManager): ThemeRepository
+
+    @Binds
+    abstract fun bindPrivacyRepository(impl: PrivacyManager): PrivacyRepository
 }

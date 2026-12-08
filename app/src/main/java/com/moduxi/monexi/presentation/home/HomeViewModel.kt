@@ -2,7 +2,6 @@ package com.moduxi.monexi.presentation.home
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.moduxi.monexi.data.repository.local.PrivacyManager
 import com.moduxi.monexi.data.sync.SyncManager
 import com.moduxi.monexi.domain.model.account.Account
 import com.moduxi.monexi.domain.model.category.Category
@@ -31,6 +30,7 @@ import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 import javax.inject.Inject
+import com.moduxi.monexi.domain.repository.PrivacyRepository
 
 class HomeViewModel @Inject constructor(
     private val transactionRepository: TransactionRepository,
@@ -40,7 +40,7 @@ class HomeViewModel @Inject constructor(
     private val categoryRepository: CategoryRepository,
     private val paymentMethodRepository: PaymentMethodRepository,
     private val syncManager: SyncManager,
-    private val privacyManager: PrivacyManager
+    private val privacyManager: PrivacyRepository
 ) : ViewModel() {
 
     private val calculateIncomeUseCase = CalculateIncomeUseCase()

@@ -32,5 +32,12 @@ class FakeAuthRepository(
         return sendPasswordResetResult
     }
 
-    override fun signOut() {}
+    var signOutCalls = 0
+        private set
+    var onSignOut: () -> Unit = {}
+
+    override fun signOut() {
+        signOutCalls++
+        onSignOut()
+    }
 }

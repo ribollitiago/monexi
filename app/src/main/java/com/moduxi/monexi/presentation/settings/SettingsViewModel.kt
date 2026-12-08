@@ -2,8 +2,6 @@ package com.moduxi.monexi.presentation.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.moduxi.monexi.data.repository.local.PrivacyManager
-import com.moduxi.monexi.data.repository.local.ThemeManager
 import com.moduxi.monexi.domain.repository.AuthRepository
 import com.moduxi.monexi.domain.repository.TransactionRepository
 import kotlinx.coroutines.flow.SharingStarted
@@ -11,10 +9,12 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import javax.inject.Inject
+import com.moduxi.monexi.domain.repository.PrivacyRepository
+import com.moduxi.monexi.domain.repository.ThemeRepository
 
 class SettingsViewModel @Inject constructor(
-    private val themeManager: ThemeManager,
-    private val privacyManager: PrivacyManager,
+    private val themeManager: ThemeRepository,
+    private val privacyManager: PrivacyRepository,
     private val authRepository: AuthRepository,
     private val transactionRepository: TransactionRepository
 ) : ViewModel() {
