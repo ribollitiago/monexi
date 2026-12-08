@@ -3,18 +3,18 @@ package com.moduxi.monexi
 import android.app.Application
 import com.moduxi.monexi.data.local.MonexiDatabase
 import com.moduxi.monexi.data.repository.FirebaseAuthRepository
-import com.moduxi.monexi.data.repository.RoomAccountRepository
-import com.moduxi.monexi.data.repository.RoomCategoryRepository
-import com.moduxi.monexi.data.repository.RoomCreditCardRepository
-import com.moduxi.monexi.data.repository.RoomPaymentMethodRepository
-import com.moduxi.monexi.data.repository.RoomRecurringTransactionRepository
-import com.moduxi.monexi.data.repository.RoomTransactionRepository
-import com.moduxi.monexi.data.repository.local.OnboardingPrefs
-import com.moduxi.monexi.data.repository.local.ThemeManager
+import com.moduxi.monexi.data.repository.room.RoomAccountRepository
+import com.moduxi.monexi.data.repository.room.RoomCategoryRepository
+import com.moduxi.monexi.data.repository.room.RoomCreditCardRepository
+import com.moduxi.monexi.data.repository.room.RoomPaymentMethodRepository
+import com.moduxi.monexi.data.repository.room.RoomRecurringTransactionRepository
+import com.moduxi.monexi.data.repository.room.RoomTransactionRepository
 import com.moduxi.monexi.data.sync.DefaultDataRepair
 import com.moduxi.monexi.data.sync.RemoteStore
 import com.moduxi.monexi.data.sync.SyncManager
 import com.moduxi.monexi.data.sync.SyncOutbox
+import com.moduxi.monexi.di.AppComponent
+import com.moduxi.monexi.di.DaggerAppComponent
 import com.moduxi.monexi.domain.repository.AccountRepository
 import com.moduxi.monexi.domain.repository.AuthRepository
 import com.moduxi.monexi.domain.repository.CategoryRepository
@@ -28,68 +28,24 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 
 class MonexiApplication : Application() {
-    val themeManager by lazy { ThemeManager(this) }
-    val onboardingPrefs by lazy { OnboardingPrefs(this) }
-    val database: MonexiDatabase by lazy { MonexiDatabase.getInstance(this) }
+    val themeManager get() = appComponent.themeManager
+    val onboardingPrefs get() = appComponent.onboardingPrefs
+    val privacyManager get() = appComponent.privacyManager
+    val database: MonexiDatabase get() = appComponent.database
 
-    val authRepository: AuthRepository by lazy { FirebaseAuthRepository() }
+    val authRepository: AuthRepository get() = appComponent.authRepository
 
-    // Fila de envios pendentes e escrita no Firestore sem bloquear (offline-first)
-    val syncOutbox by lazy { SyncOutbox(this) }
-    val remoteStore by lazy { RemoteStore(authRepository, syncOutbox) }
+    val syncOutbox get() = appComponent.syncOutbox
+    val remoteStore get() = appComponent.remoteStore
+    val syncManager get() = appComponent.syncManager
 
     // Implementações concretas: o SyncManager precisa delas para o envio completo
-    private val roomCategoryRepository by lazy {
-        RoomCategoryRepository(
-            categoryDao = database.categoryDao(),
-            authRepository = authRepository,
-            remoteStore = remoteStore
-        )
-    }
-
-    private val roomPaymentMethodRepository by lazy {
-        RoomPaymentMethodRepository(
-            paymentMethodDao = database.paymentMethodDao(),
-            authRepository = authRepository,
-            remoteStore = remoteStore
-        )
-    }
-
-    private val roomAccountRepository by lazy {
-        RoomAccountRepository(
-            accountDao = database.accountDao(),
-            authRepository = authRepository,
-            remoteStore = remoteStore
-        )
-    }
-
-    private val roomCreditCardRepository by lazy {
-        RoomCreditCardRepository(
-            creditCardDao = database.creditCardDao(),
-            transactionDao = database.transactionDao(),
-            authRepository = authRepository,
-            remoteStore = remoteStore
-        )
-    }
-
-    private val roomTransactionRepository by lazy {
-        RoomTransactionRepository(
-            transactionDao = database.transactionDao(),
-            categoryRepository = roomCategoryRepository,
-            paymentMethodRepository = roomPaymentMethodRepository,
-            authRepository = authRepository,
-            remoteStore = remoteStore
-        )
-    }
-
-    private val roomRecurringTransactionRepository by lazy {
-        RoomRecurringTransactionRepository(
-            recurringTransactionDao = database.recurringTransactionDao(),
-            transactionDao = database.transactionDao(),
-            authRepository = authRepository,
-            remoteStore = remoteStore
-        )
-    }
+    private val roomCategoryRepository get() = appComponent.roomCategoryRepository
+    private val roomPaymentMethodRepository get() = appComponent.roomPaymentMethodRepository
+    private val roomAccountRepository get() = appComponent.roomAccountRepository
+    private val roomCreditCardRepository get() = appComponent.roomCreditCardRepository
+    private val roomTransactionRepository get() = appComponent.roomTransactionRepository
+    private val roomRecurringTransactionRepository get() = appComponent.roomRecurringTransactionRepository
 
     val categoryRepository: CategoryRepository get() = roomCategoryRepository
     val paymentMethodRepository: PaymentMethodRepository get() = roomPaymentMethodRepository
@@ -98,29 +54,11 @@ class MonexiApplication : Application() {
     val transactionRepository: TransactionRepository get() = roomTransactionRepository
     val recurringTransactionRepository: RecurringTransactionRepository get() = roomRecurringTransactionRepository
 
-    val syncManager by lazy {
-        SyncManager(
-            database = database,
-            authRepository = authRepository,
-            defaultDataRepair = DefaultDataRepair(database, syncOutbox),
-            outbox = syncOutbox,
-            remoteStore = remoteStore,
-            categoryRepository = roomCategoryRepository,
-            paymentMethodRepository = roomPaymentMethodRepository,
-            accountRepository = roomAccountRepository,
-            creditCardRepository = roomCreditCardRepository,
-            recurringTransactionRepository = roomRecurringTransactionRepository,
-            transactionRepository = roomTransactionRepository,
-            generateRecurringTransactions = GenerateRecurringTransactionsUseCase(
-                recurringTransactionRepository = roomRecurringTransactionRepository,
-                transactionRepository = roomTransactionRepository,
-                categoryRepository = roomCategoryRepository,
-                paymentMethodRepository = roomPaymentMethodRepository
-            )
-        )
-    }
+    lateinit var appComponent: AppComponent
+        private set
 
     override fun onCreate() {
+        appComponent = DaggerAppComponent.factory().create(this)
         super.onCreate()
 
         // Dados padrão com id fixo + reparo de instalações antigas (local, funciona sem internet e sem login).

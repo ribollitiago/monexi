@@ -50,12 +50,13 @@ import com.moduxi.monexi.domain.model.account.AccountType
 import com.moduxi.monexi.ui.components.DropdownField
 import com.moduxi.monexi.ui.theme.CurrencyVisualTransformation
 import com.moduxi.monexi.ui.theme.toComposeColor
+import com.moduxi.monexi.di.daggerViewModelFactory
 
 @Composable
 fun OnboardingScreen(
     onFinished: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: OnboardingViewModel = viewModel(factory = OnboardingViewModel.Factory)
+    viewModel: OnboardingViewModel = viewModel(factory = daggerViewModelFactory())
 ) {
     val uiState by viewModel.uiState.collectAsState()
 

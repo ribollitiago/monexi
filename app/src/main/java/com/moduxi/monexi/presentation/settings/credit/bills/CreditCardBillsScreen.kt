@@ -36,6 +36,7 @@ import com.moduxi.monexi.domain.model.creditcard.CreditCardBill
 import com.moduxi.monexi.ui.theme.MonexiTheme
 import java.text.NumberFormat
 import java.util.Locale
+import com.moduxi.monexi.di.daggerViewModelFactory
 
 @Composable
 fun CreditCardBillsScreen(
@@ -43,7 +44,7 @@ fun CreditCardBillsScreen(
     onNavigateEdit: (String) -> Unit,
     onNavigateToBillDetail: (String, Int, Int) -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: CreditCardBillsViewModel = viewModel(factory = CreditCardBillsViewModel.Factory)
+    viewModel: CreditCardBillsViewModel = viewModel(factory = daggerViewModelFactory())
 ) {
     val uiState by viewModel.uiState.collectAsState()
 

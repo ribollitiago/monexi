@@ -1,4 +1,4 @@
-package com.moduxi.monexi.data.repository
+package com.moduxi.monexi.data.repository.room
 
 import android.util.Log
 import com.google.firebase.firestore.FirebaseFirestore
@@ -17,8 +17,11 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
 import java.util.UUID
+import javax.inject.Inject
+import javax.inject.Singleton
 
-class RoomPaymentMethodRepository (
+@Singleton
+class RoomPaymentMethodRepository @Inject constructor(
     private val paymentMethodDao: PaymentMethodDao,
     private val authRepository: AuthRepository,
     private val remoteStore: RemoteStore

@@ -2,12 +2,7 @@ package com.moduxi.monexi.presentation.settings.credit.bills
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
-import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
-import com.moduxi.monexi.MonexiApplication
 import com.moduxi.monexi.domain.model.creditcard.CreditCardBill
 import com.moduxi.monexi.domain.model.payment.PaymentMethod
 import com.moduxi.monexi.domain.usecase.CalculateCreditCardBillsUseCase
@@ -23,15 +18,19 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import dagger.assisted.Assisted
+import dagger.assisted.AssistedFactory
+import dagger.assisted.AssistedInject
+import com.moduxi.monexi.di.SavedStateViewModelFactory
 
-class CreditCardBillsViewModel(
+class CreditCardBillsViewModel @AssistedInject constructor(
     private val creditCardRepository: CreditCardRepository,
     private val accountRepository: AccountRepository,
     private val paymentMethodRepository: PaymentMethodRepository,
     private val transactionRepository: TransactionRepository,
     private val categoryRepository: CategoryRepository,
     private val authRepository: AuthRepository,
-    savedStateHandle: SavedStateHandle
+    @Assisted savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
     private val creditCardId: String = savedStateHandle.get<String>("cardId") ?: ""
@@ -91,21 +90,10 @@ class CreditCardBillsViewModel(
         }
     }
 
-    companion object {
-        val Factory: ViewModelProvider.Factory = viewModelFactory {
-            initializer {
-                val application = (this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as MonexiApplication)
-                val savedStateHandle = createSavedStateHandle()
-                CreditCardBillsViewModel(
-                    creditCardRepository = application.creditCardRepository,
-                    accountRepository = application.accountRepository,
-                    paymentMethodRepository = application.paymentMethodRepository,
-                    transactionRepository = application.transactionRepository,
-                    categoryRepository = application.categoryRepository,
-                    authRepository = application.authRepository,
-                    savedStateHandle = savedStateHandle
-                )
-            }
-        }
+
+    @AssistedFactory
+    interface Factory : SavedStateViewModelFactory {
+        override fun create(handle: SavedStateHandle): CreditCardBillsViewModel
     }
+
 }

@@ -4,22 +4,19 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
-import com.moduxi.monexi.MonexiApplication
-import com.moduxi.monexi.data.repository.local.OnboardingPrefs
 import com.moduxi.monexi.domain.repository.AccountRepository
 import com.moduxi.monexi.domain.repository.AuthRepository
 import com.moduxi.monexi.domain.repository.TransactionRepository
 import kotlinx.coroutines.launch
+import javax.inject.Inject
+import com.moduxi.monexi.domain.repository.OnboardingRepository
 
-class RegisterViewModel(
+class RegisterViewModel @Inject constructor(
     private val authRepository: AuthRepository,
     private val transactionRepository: TransactionRepository,
     private val accountRepository: AccountRepository,
-    private val onboardingPrefs: OnboardingPrefs
+    private val onboardingPrefs: OnboardingRepository
 ) : ViewModel() {
 
     var uiState by mutableStateOf(RegisterUiState())
@@ -86,17 +83,4 @@ class RegisterViewModel(
         uiState = uiState.copy(errorMessage = null)
     }
 
-    companion object {
-        val Factory: ViewModelProvider.Factory = viewModelFactory {
-            initializer {
-                val application = this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as MonexiApplication
-                RegisterViewModel(
-                    authRepository = application.authRepository,
-                    transactionRepository = application.transactionRepository,
-                    accountRepository = application.accountRepository,
-                    onboardingPrefs = application.onboardingPrefs
-                )
-            }
-        }
-    }
 }

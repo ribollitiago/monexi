@@ -2,12 +2,7 @@ package com.moduxi.monexi.presentation.transaction
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
-import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
-import com.moduxi.monexi.MonexiApplication
 import com.moduxi.monexi.domain.model.account.Account
 import com.moduxi.monexi.domain.model.account.AccountType
 import com.moduxi.monexi.domain.model.category.Category
@@ -44,8 +39,12 @@ import java.text.NumberFormat
 import java.util.Calendar
 import java.util.Locale
 import java.util.UUID
+import dagger.assisted.Assisted
+import dagger.assisted.AssistedFactory
+import dagger.assisted.AssistedInject
+import com.moduxi.monexi.di.SavedStateViewModelFactory
 
-class TransactionViewModel(
+class TransactionViewModel @AssistedInject constructor(
     private val transactionRepository: TransactionRepository,
     private val categoryRepository: CategoryRepository,
     private val paymentMethodRepository: PaymentMethodRepository,
@@ -53,7 +52,7 @@ class TransactionViewModel(
     private val creditCardRepository: CreditCardRepository,
     private val recurringTransactionRepository: RecurringTransactionRepository,
     private val authRepository: AuthRepository,
-    private val savedStateHandle: SavedStateHandle
+    @Assisted private val savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
     private val formState = MutableStateFlow(TransactionUiState())
@@ -986,23 +985,10 @@ class TransactionViewModel(
         return calendar.timeInMillis
     }
 
-    companion object {
-        val Factory: ViewModelProvider.Factory = viewModelFactory {
-            initializer {
-                val application = (this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as MonexiApplication)
 
-                val savedStateHandle = createSavedStateHandle()
-                TransactionViewModel(
-                    transactionRepository = application.transactionRepository,
-                    categoryRepository = application.categoryRepository,
-                    paymentMethodRepository = application.paymentMethodRepository,
-                    accountRepository = application.accountRepository,
-                    creditCardRepository = application.creditCardRepository,
-                    recurringTransactionRepository = application.recurringTransactionRepository,
-                    authRepository = application.authRepository,
-                    savedStateHandle = savedStateHandle
-                )
-            }
-        }
+    @AssistedFactory
+    interface Factory : SavedStateViewModelFactory {
+        override fun create(handle: SavedStateHandle): TransactionViewModel
     }
+
 }

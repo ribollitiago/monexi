@@ -2,12 +2,12 @@ package com.moduxi.monexi.data.sync
 
 import android.util.Log
 import com.moduxi.monexi.data.local.MonexiDatabase
-import com.moduxi.monexi.data.repository.RoomAccountRepository
-import com.moduxi.monexi.data.repository.RoomCategoryRepository
-import com.moduxi.monexi.data.repository.RoomCreditCardRepository
-import com.moduxi.monexi.data.repository.RoomPaymentMethodRepository
-import com.moduxi.monexi.data.repository.RoomRecurringTransactionRepository
-import com.moduxi.monexi.data.repository.RoomTransactionRepository
+import com.moduxi.monexi.data.repository.room.RoomAccountRepository
+import com.moduxi.monexi.data.repository.room.RoomCategoryRepository
+import com.moduxi.monexi.data.repository.room.RoomCreditCardRepository
+import com.moduxi.monexi.data.repository.room.RoomPaymentMethodRepository
+import com.moduxi.monexi.data.repository.room.RoomRecurringTransactionRepository
+import com.moduxi.monexi.data.repository.room.RoomTransactionRepository
 import com.moduxi.monexi.domain.repository.AuthRepository
 import com.moduxi.monexi.domain.usecase.GenerateRecurringTransactionsUseCase
 import kotlinx.coroutines.Dispatchers
@@ -16,6 +16,9 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
+import javax.inject.Inject
+import javax.inject.Singleton
+import com.moduxi.monexi.domain.repository.SyncRepository
 
 /**
  * Ponto único de sincronização (login e abertura do app).
@@ -30,7 +33,9 @@ import kotlinx.coroutines.withTimeoutOrNull
  *
  * Sem internet nada trava: as etapas de rede têm tempo limite e o app segue com o Room.
  */
-class SyncManager(
+
+@Singleton
+class SyncManager @Inject constructor(
     private val database: MonexiDatabase,
     private val authRepository: AuthRepository,
     private val defaultDataRepair: DefaultDataRepair,
@@ -43,7 +48,7 @@ class SyncManager(
     private val recurringTransactionRepository: RoomRecurringTransactionRepository,
     private val transactionRepository: RoomTransactionRepository,
     private val generateRecurringTransactions: GenerateRecurringTransactionsUseCase
-) {
+) : SyncRepository {
     private val mutex = Mutex()
 
     @Volatile
@@ -65,7 +70,7 @@ class SyncManager(
      * @param force ignora o intervalo mínimo entre sincronizações (usado no login).
      * @return true se o download da nuvem foi concluído.
      */
-    suspend fun syncAll(force: Boolean = false): Boolean = withContext(Dispatchers.IO) {
+    override suspend fun syncAll(force: Boolean): Boolean = withContext(Dispatchers.IO) {
         mutex.withLock {
             ensureLocalDefaults()
 

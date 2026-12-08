@@ -34,12 +34,13 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.moduxi.monexi.domain.model.account.Account
 import com.moduxi.monexi.ui.theme.toCategoryIcon
 import com.moduxi.monexi.ui.theme.toComposeColor
+import com.moduxi.monexi.di.daggerViewModelFactory
 
 @Composable
 fun ArchivedBankAccountScreen(
     onNavigateBack: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: ArchivedBankAccountViewModel = viewModel(factory = ArchivedBankAccountViewModel.Factory)
+    viewModel: ArchivedBankAccountViewModel = viewModel(factory = daggerViewModelFactory())
 ) {
     val uiState by viewModel.uiState.collectAsState()
 

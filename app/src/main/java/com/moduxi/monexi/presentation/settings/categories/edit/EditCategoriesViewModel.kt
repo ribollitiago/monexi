@@ -2,12 +2,7 @@ package com.moduxi.monexi.presentation.settings.categories.edit
 
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.ViewModelProvider
-import androidx.lifecycle.createSavedStateHandle
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.viewmodel.initializer
-import androidx.lifecycle.viewmodel.viewModelFactory
-import com.moduxi.monexi.MonexiApplication
 import com.moduxi.monexi.domain.model.category.Category
 import com.moduxi.monexi.domain.model.transaction.TransactionType
 import com.moduxi.monexi.domain.repository.AuthRepository
@@ -16,11 +11,15 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import dagger.assisted.Assisted
+import dagger.assisted.AssistedFactory
+import dagger.assisted.AssistedInject
+import com.moduxi.monexi.di.SavedStateViewModelFactory
 
-class EditCategoriesViewModel(
+class EditCategoriesViewModel @AssistedInject constructor(
     private val categoryRepository: CategoryRepository,
     private val authRepository: AuthRepository,
-    savedStateHandle: SavedStateHandle
+    @Assisted savedStateHandle: SavedStateHandle
 ) : ViewModel() {
 
     private val _uiState = MutableStateFlow(EditCategoriesUiState())
@@ -36,6 +35,13 @@ class EditCategoriesViewModel(
     fun onNameChange(name: String) {
         _uiState.value = _uiState.value.copy(
             categoryName = name,
+            error = null
+        )
+    }
+
+    fun onBudgetDigitsChange(value: String) {
+        _uiState.value = _uiState.value.copy(
+            budgetDigits = value.filter { it.isDigit() }.take(12),
             error = null
         )
     }
@@ -65,9 +71,13 @@ class EditCategoriesViewModel(
         viewModelScope.launch {
             val category = categoryRepository.getCategoryById(id)
             category?.let {
+                val budgetCents = Math.round(it.monthlyBudget * 100)
+                val budgetStr = if (budgetCents > 0) budgetCents.toString() else ""
+
                 _uiState.value = _uiState.value.copy(
                     editingCategory = it,
                     categoryName = it.name,
+                    budgetDigits = budgetStr,
                     selectedType = it.type,
                     selectedColorHex = it.colorHex,
                     selectedIconName = it.iconName
@@ -85,12 +95,13 @@ class EditCategoriesViewModel(
             return
         }
 
+        val budgetValue = (state.budgetDigits.toLongOrNull() ?: 0L) / 100.0
+
         viewModelScope.launch {
             val currentUserId = authRepository.currentUser?.uid ?: ""
             val editingCategory = state.editingCategory
 
             if (editingCategory == null) {
-                // Criando nova categoria
                 categoryRepository.addCategory(
                     Category(
                         id = "0",
@@ -99,17 +110,18 @@ class EditCategoriesViewModel(
                         type = state.selectedType,
                         isDefault = false,
                         colorHex = state.selectedColorHex,
-                        iconName = state.selectedIconName
+                        iconName = state.selectedIconName,
+                        monthlyBudget = budgetValue
                     )
                 )
             } else {
-                // Editando categoria existente
                 categoryRepository.updateCategory(
                     editingCategory.copy(
                         name = name,
                         type = state.selectedType,
                         colorHex = state.selectedColorHex,
-                        iconName = state.selectedIconName
+                        iconName = state.selectedIconName,
+                        monthlyBudget = budgetValue
                     )
                 )
             }
@@ -125,17 +137,10 @@ class EditCategoriesViewModel(
         }
     }
 
-    companion object {
-        val Factory: ViewModelProvider.Factory = viewModelFactory {
-            initializer {
-                val application = (this[ViewModelProvider.AndroidViewModelFactory.APPLICATION_KEY] as MonexiApplication)
-                val savedStateHandle = createSavedStateHandle()
-                EditCategoriesViewModel(
-                    categoryRepository = application.categoryRepository,
-                    authRepository = application.authRepository,
-                    savedStateHandle = savedStateHandle
-                )
-            }
-        }
+
+    @AssistedFactory
+    interface Factory : SavedStateViewModelFactory {
+        override fun create(handle: SavedStateHandle): EditCategoriesViewModel
     }
+
 }

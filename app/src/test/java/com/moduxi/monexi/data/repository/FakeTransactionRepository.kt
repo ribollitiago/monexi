@@ -81,11 +81,19 @@ class FakeTransactionRepository(
         return transactionsState.value.firstOrNull { it.id == id }
     }
 
+    var syncFromRemoteCalls = 0
+        private set
+
     override suspend fun syncFromRemote(): Result<Unit> {
+        syncFromRemoteCalls++
         return Result.success(Unit)
     }
 
+    var clearLocalDataCalls = 0
+        private set
+
     override suspend fun clearLocalData() {
+        clearLocalDataCalls++
         transactionsState.value = emptyList()
     }
 }

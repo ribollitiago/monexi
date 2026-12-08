@@ -4,8 +4,11 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.auth.FirebaseUser
 import com.moduxi.monexi.domain.repository.AuthRepository
 import kotlinx.coroutines.tasks.await
+import javax.inject.Inject
+import javax.inject.Singleton
 
-class FirebaseAuthRepository(
+@Singleton
+class FirebaseAuthRepository @Inject constructor(
     private val auth: FirebaseAuth = FirebaseAuth.getInstance()
 ) : AuthRepository {
 
