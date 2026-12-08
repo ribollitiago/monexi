@@ -16,6 +16,8 @@ import com.moduxi.monexi.domain.repository.RecurringTransactionRepository
 import com.moduxi.monexi.domain.repository.TransactionRepository
 import dagger.Binds
 import dagger.Module
+import com.moduxi.monexi.data.sync.SyncManager
+import com.moduxi.monexi.domain.repository.SyncRepository
 
 @Module
 abstract class RepositoryModule {
@@ -28,4 +30,7 @@ abstract class RepositoryModule {
     @Binds abstract fun bindCreditCardRepository(impl: RoomCreditCardRepository): CreditCardRepository
     @Binds abstract fun bindTransactionRepository(impl: RoomTransactionRepository): TransactionRepository
     @Binds abstract fun bindRecurringTransactionRepository(impl: RoomRecurringTransactionRepository): RecurringTransactionRepository
+
+    @Binds
+    abstract fun bindSyncRepository(impl: SyncManager): SyncRepository
 }

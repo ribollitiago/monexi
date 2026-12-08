@@ -18,6 +18,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import javax.inject.Inject
 import javax.inject.Singleton
+import com.moduxi.monexi.domain.repository.SyncRepository
 
 /**
  * Ponto único de sincronização (login e abertura do app).
@@ -47,7 +48,7 @@ class SyncManager @Inject constructor(
     private val recurringTransactionRepository: RoomRecurringTransactionRepository,
     private val transactionRepository: RoomTransactionRepository,
     private val generateRecurringTransactions: GenerateRecurringTransactionsUseCase
-) {
+) : SyncRepository {
     private val mutex = Mutex()
 
     @Volatile
@@ -69,7 +70,7 @@ class SyncManager @Inject constructor(
      * @param force ignora o intervalo mínimo entre sincronizações (usado no login).
      * @return true se o download da nuvem foi concluído.
      */
-    suspend fun syncAll(force: Boolean = false): Boolean = withContext(Dispatchers.IO) {
+    override suspend fun syncAll(force: Boolean): Boolean = withContext(Dispatchers.IO) {
         mutex.withLock {
             ensureLocalDefaults()
 
