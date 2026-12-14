@@ -50,7 +50,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.moduxi.monexi.domain.model.account.Account
-import com.moduxi.monexi.domain.model.account.AccountType
 import com.moduxi.monexi.domain.model.category.Category
 import com.moduxi.monexi.domain.model.creditcard.CreditCard
 import com.moduxi.monexi.domain.model.payment.PaymentMethod
@@ -67,7 +66,7 @@ import java.util.Calendar
 import java.util.Date
 import java.util.Locale
 import java.util.TimeZone
-import com.moduxi.monexi.di.daggerViewModelFactory
+import com.moduxi.monexi.di.viewmodel.daggerViewModelFactory
 
 @Composable
 fun TransactionScreen(

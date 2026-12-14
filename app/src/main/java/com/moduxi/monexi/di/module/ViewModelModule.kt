@@ -1,4 +1,4 @@
-package com.moduxi.monexi.di
+package com.moduxi.monexi.di.module
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -26,6 +26,9 @@ import com.moduxi.monexi.presentation.settings.credit.bills.CreditCardBillsViewM
 import com.moduxi.monexi.presentation.settings.credit.edit.EditCreditCardViewModel
 import com.moduxi.monexi.presentation.transaction.TransactionViewModel
 import com.moduxi.monexi.MainViewModel
+import com.moduxi.monexi.di.viewmodel.SavedStateViewModelFactory
+import com.moduxi.monexi.di.viewmodel.ViewModelFactory
+import com.moduxi.monexi.di.viewmodel.ViewModelKey
 import com.moduxi.monexi.presentation.settings.report.ReportIssueViewModel
 
 @Module

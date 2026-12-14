@@ -34,14 +34,13 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.moduxi.monexi.domain.model.account.Account
 import com.moduxi.monexi.domain.model.account.AccountType
-import com.moduxi.monexi.domain.model.transaction.Transaction
 import com.moduxi.monexi.domain.model.transaction.TransactionType
 import com.moduxi.monexi.ui.theme.MonexiTheme
 import com.moduxi.monexi.ui.theme.toCategoryIcon
 import com.moduxi.monexi.ui.theme.toComposeColor
 import java.text.NumberFormat
 import java.util.Locale
-import com.moduxi.monexi.di.daggerViewModelFactory
+import com.moduxi.monexi.di.viewmodel.daggerViewModelFactory
 
 @Composable
 fun BankAccountStatementScreen(

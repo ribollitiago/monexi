@@ -15,6 +15,11 @@ import com.moduxi.monexi.data.repository.room.RoomTransactionRepository
 import com.moduxi.monexi.data.sync.RemoteStore
 import com.moduxi.monexi.data.sync.SyncManager
 import com.moduxi.monexi.data.sync.SyncOutbox
+import com.moduxi.monexi.di.module.DatabaseModule
+import com.moduxi.monexi.di.module.FirebaseModule
+import com.moduxi.monexi.di.module.NetworkModule
+import com.moduxi.monexi.di.module.RepositoryModule
+import com.moduxi.monexi.di.module.ViewModelModule
 import com.moduxi.monexi.domain.repository.AuthRepository
 import dagger.BindsInstance
 import dagger.Component

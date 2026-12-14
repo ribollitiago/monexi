@@ -1,4 +1,4 @@
-package com.moduxi.monexi.di
+package com.moduxi.monexi.di.module
 
 import com.moduxi.monexi.data.repository.FirebaseAuthRepository
 import com.moduxi.monexi.data.repository.room.RoomAccountRepository

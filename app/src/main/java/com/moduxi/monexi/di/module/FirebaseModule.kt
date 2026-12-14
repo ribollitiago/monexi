@@ -1,4 +1,4 @@
-package com.moduxi.monexi.di
+package com.moduxi.monexi.di.module
 
 import com.google.firebase.auth.FirebaseAuth
 import dagger.Module

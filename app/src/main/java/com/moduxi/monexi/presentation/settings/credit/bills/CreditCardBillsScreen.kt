@@ -36,7 +36,7 @@ import com.moduxi.monexi.domain.model.creditcard.CreditCardBill
 import com.moduxi.monexi.ui.theme.MonexiTheme
 import java.text.NumberFormat
 import java.util.Locale
-import com.moduxi.monexi.di.daggerViewModelFactory
+import com.moduxi.monexi.di.viewmodel.daggerViewModelFactory
 
 @Composable
 fun CreditCardBillsScreen(

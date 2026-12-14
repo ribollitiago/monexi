@@ -50,7 +50,7 @@ import com.moduxi.monexi.domain.model.transaction.TransactionType
 import com.moduxi.monexi.ui.theme.MonexiTheme
 import java.text.NumberFormat
 import java.util.Locale
-import com.moduxi.monexi.di.daggerViewModelFactory
+import com.moduxi.monexi.di.viewmodel.daggerViewModelFactory
 
 @Composable
 fun CreditCardBillDetailScreen(

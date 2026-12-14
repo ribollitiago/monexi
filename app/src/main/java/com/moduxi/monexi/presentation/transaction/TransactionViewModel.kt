@@ -4,7 +4,6 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.moduxi.monexi.domain.model.account.Account
-import com.moduxi.monexi.domain.model.account.AccountType
 import com.moduxi.monexi.domain.model.category.Category
 import com.moduxi.monexi.domain.model.creditcard.CreditCard
 import com.moduxi.monexi.domain.model.payment.PaymentMethod
@@ -42,7 +41,7 @@ import java.util.UUID
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
-import com.moduxi.monexi.di.SavedStateViewModelFactory
+import com.moduxi.monexi.di.viewmodel.SavedStateViewModelFactory
 
 class TransactionViewModel @AssistedInject constructor(
     private val transactionRepository: TransactionRepository,

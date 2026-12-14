@@ -1,4 +1,4 @@
-package com.moduxi.monexi.di
+package com.moduxi.monexi.di.module
 
 import android.content.Context
 import com.moduxi.monexi.data.local.MonexiDatabase

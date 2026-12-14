@@ -42,7 +42,7 @@ import com.moduxi.monexi.ui.theme.toCategoryIcon
 import com.moduxi.monexi.ui.theme.toComposeColor
 import java.text.NumberFormat
 import java.util.Locale
-import com.moduxi.monexi.di.daggerViewModelFactory
+import com.moduxi.monexi.di.viewmodel.daggerViewModelFactory
 
 @Composable
 fun BankAccountScreen(

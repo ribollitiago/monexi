@@ -1,4 +1,4 @@
-package com.moduxi.monexi.di
+package com.moduxi.monexi.di.viewmodel
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalContext

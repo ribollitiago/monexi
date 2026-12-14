@@ -1,4 +1,4 @@
-package com.moduxi.monexi.di
+package com.moduxi.monexi.di.module
 
 import dagger.Module
 import dagger.Provides

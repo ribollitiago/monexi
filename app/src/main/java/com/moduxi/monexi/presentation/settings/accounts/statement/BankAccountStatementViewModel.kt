@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.stateIn
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
-import com.moduxi.monexi.di.SavedStateViewModelFactory
+import com.moduxi.monexi.di.viewmodel.SavedStateViewModelFactory
 
 class BankAccountStatementViewModel @AssistedInject constructor(
     private val accountRepository: AccountRepository,

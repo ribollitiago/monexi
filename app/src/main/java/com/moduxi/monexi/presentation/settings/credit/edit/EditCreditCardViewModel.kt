@@ -16,7 +16,7 @@ import kotlinx.coroutines.launch
 import dagger.assisted.Assisted
 import dagger.assisted.AssistedFactory
 import dagger.assisted.AssistedInject
-import com.moduxi.monexi.di.SavedStateViewModelFactory
+import com.moduxi.monexi.di.viewmodel.SavedStateViewModelFactory
 
 class EditCreditCardViewModel @AssistedInject constructor(
     private val creditCardRepository: CreditCardRepository,
